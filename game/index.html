@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mothlight Harvest — an arcade game</title>
+<style>
+  /* The page is only a frame for the canvas: dark, centred, quiet. */
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #05070f;
+    min-height: 100%;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+  #wrap {
+    text-align: center;
+    padding: 12px;
+  }
+  canvas {
+    display: block;
+    width: 1280px;
+    height: 800px;
+    max-width: 96vw;
+    max-height: 92vh;
+    background: #0a0e2a;
+    border: 2px solid #2a3355;
+    border-radius: 10px;
+    box-shadow: 0 0 60px rgba(80, 110, 255, 0.18), 0 0 24px rgba(255, 200, 90, 0.08);
+    cursor: crosshair;
+  }
+  #hint {
+    color: #8a93b8;
+    font-size: 13px;
+    margin-top: 10px;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="hint">WASD / arrows or mouse to fly &nbsp;·&nbsp; SPACE / click for a light pulse &nbsp;·&nbsp; P pause &nbsp;·&nbsp; M mute &nbsp;·&nbsp; R restart</div>
+</div>
+<!--
+  MOTHLIGHT HARVEST — a complete arcade game in one screen.
+  No network requests: every script is a file under game/, every
+  sprite is drawn from code, every sound is a WebAudio oscillator.
+  Staged screenshots: open with ?shot=title, ?shot=play, ?shot=play2
+  or ?shot=over (see game/shots.js). Without a parameter, play normally.
+-->
+<script src="audio.js"></script>
+<script src="render.js"></script>
+<script src="hud.js"></script>
+<script src="moth.js"></script>
+<script src="pollen.js"></script>
+<script src="wasps.js"></script>
+<script src="shots.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
