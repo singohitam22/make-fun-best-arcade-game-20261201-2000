@@ -5,7 +5,7 @@
 // Node 22 standard library only; deterministic, so two runs write the
 // same bytes. Run it from the repository root:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -24,9 +24,14 @@ const CAPS = {
 
 function main() {
   /* Start from a clean output directory every run, so a stale file
-     from an earlier run can never leak into the hand-in. */
-  rmSync(outDir, { recursive: true, force: true });
+     from an earlier run can never leak into the hand-in. Only the
+     entries inside the output directory are removed — the directory
+     itself is never deleted, because in the grader sandbox it is a
+     mount point the program is not allowed to remove. */
   mkdirSync(outDir, { recursive: true });
+  for (const entry of readdirSync(outDir)) {
+    rmSync(join(outDir, entry), { recursive: true, force: true });
+  }
 
   const gameSrc = join(repoRoot, 'game');
   if (!existsSync(gameSrc)) throw new Error('game/: no such directory');
